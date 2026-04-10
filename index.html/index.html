@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>SUBÜ | Kuvvet Sensörü Karşılaştırmalı Analiz Paneli</title>
+    <style>
+        :root { --accent: #00f2fe; --bg: #0d1117; --card: #161b22; --text: #c9d1d9; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+        .container { max-width: 1200px; margin: auto; }
+        .header { text-align: center; border-bottom: 2px solid #30363d; padding-bottom: 20px; margin-bottom: 40px; }
+        h1 { color: var(--accent); margin-bottom: 5px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .card { background: var(--card); border: 1px solid #30363d; border-radius: 15px; padding: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+        .card h2 { border-left: 4px solid var(--accent); padding-left: 15px; font-size: 1.4rem; color: #fff; }
+        .media-group { margin-top: 20px; }
+        video { width: 100%; border-radius: 10px; border: 1px solid #444; margin-bottom: 15px; background: #000; }
+        img { width: 100%; border-radius: 10px; border: 1px solid #444; transition: 0.3s; margin-bottom: 10px; }
+        img:hover { transform: scale(1.02); border-color: var(--accent); }
+        .label { display: inline-block; background: #238636; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin-bottom: 10px; }
+        .analysis { margin-top: 40px; padding: 25px; background: rgba(0, 242, 254, 0.05); border: 1px dashed var(--accent); border-radius: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>FSR Sensör Sinyal Şartlandırma Projesi</h1>
+        <p>SUBÜ Arifiye MYO | İnsansız Araç Teknolojileri | Deney Analiz Arayüzü</p>
+    </div>
+
+    <div class="grid">
+        <!-- SOL TARAF: OP-AMPSIZ -->
+        <div class="card">
+            <span class="label" style="background: #da3633;">Kontrol Grubu</span>
+            <h2>1. Standart Devre (Op-Amp'sız)</h2>
+            <div class="media-group">
+                <p><strong>Deney Videosu:</strong></p>
+                <video controls>
+                    <source src="opampsiz_video.mp4.mp4" type="video/mp4">
+                    Tarayıcınız video oynatmayı desteklemiyor.
+                </video>
+                <p><strong>Devre Kurulumu:</strong></p>
+                <img src="opampsiz_foto.jpeg.jpeg" alt="Op-ampsız Devre">
+            </div>
+            <ul style="font-size: 0.9rem; color: #8b949e; margin-top: 15px;">
+                <li>Doğrudan gerilim bölücü bağlantısı.</li>
+                <li>Yüksek gürültü ve düşük sinyal kararlılığı.</li>
+                <li>Ham veri akışında belirgin dalgalanmalar.</li>
+            </ul>
+        </div>
+
+        <!-- SAĞ TARAF: OP-AMPLI -->
+        <div class="card">
+            <span class="label">Profesyonel Kurulum</span>
+            <h2>2. LM358 Op-Amp Destekli Devre</h2>
+            <div class="media-group">
+                <p><strong>Deney Videosu:</strong></p>
+                <video controls>
+                    <source src="opampli_video.mp4.mp4" type="video/mp4">
+                    Tarayıcınız video oynatmayı desteklemiyor.
+                </video>
+                <p><strong>Devre Kurulumu:</strong></p>
+                <img src="opampli_foto.jpeg.jpeg" alt="Op-amplı Devre">
+            </div>
+            <ul style="font-size: 0.9rem; color: #8b949e; margin-top: 15px;">
+                <li>LM358 Buffer (Tampon) katmanı eklendi.</li>
+                <li>Empedans uygunlaştırma (Buffer) yapıldı.</li>
+                <li>Kararlı veri akışı ve yüksek hassasiyet.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="analysis">
+        <h3 style="color: var(--accent); margin-top: 0;">📊 Mühendislik Sonucu</h3>
+        <p>Deneyler sonucunda, <b>Op-Amp</b> kullanılan devrede verilerin çok daha stabil olduğu, gürültünün (noise) minimize edildiği gözlemlenmiştir. Op-Amp sinyal ile Arduino arasında izolatör görevi görerek ölçüm hassasiyetini artırmıştır.</p>
+    </div>
+</div>
+
+</body>
+</html>
